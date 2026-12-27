@@ -5,7 +5,7 @@ permissions:
   contents: read
   packages: write
 concurrency:
-  group: tapo-local-candidate-0665ea7
+  group: tapo-local-candidate-7c1ca7d
   cancel-in-progress: false
 jobs:
   candidate:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          # Exact source proven by P055 v1.4.10 CI 52188729400. Workflows only
-          # differ on the latest main; build the accepted source itself.
-          ref: 0665ea701b1108574bbc0bbc8724d66a988d6189
+          # Exact license-only source; actual platform retest run 52190289788.
+          # Candidate only until both platform and registry checks pass.
+          ref: 7c1ca7dcfde46c9e3c4de602243193e60debce63
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
@@ -36,7 +36,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-connector-tapo-local:candidate-0665ea7
+          tags: ghcr.io/thingspanel/thingspanel-connector-tapo-local:candidate-7c1ca7d
           provenance: false
           sbom: false
       - name: Verify actual registry manifest and capture digest
