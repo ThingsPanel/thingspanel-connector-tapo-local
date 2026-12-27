@@ -1,0 +1,6 @@
+.DS_Store
+*.test
+coverage.out
+/tapo-local
+/mock-service
+.env

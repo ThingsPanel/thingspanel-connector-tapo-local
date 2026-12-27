@@ -1,0 +1,31 @@
+?   	github.com/ThingsPanel/thingspanel-connector-tapo-local/cmd/mock-service	[no test files]
+?   	github.com/ThingsPanel/thingspanel-connector-tapo-local/internal/fixture	[no test files]
+=== RUN   TestLocalMQTTBroker
+--- PASS: TestLocalMQTTBroker (0.07s)
+=== RUN   TestAuthenticatedModelLayouts
+=== RUN   TestAuthenticatedModelLayouts/P110
+=== RUN   TestAuthenticatedModelLayouts/P110M
+=== RUN   TestAuthenticatedModelLayouts/P115
+--- PASS: TestAuthenticatedModelLayouts (0.00s)
+    --- PASS: TestAuthenticatedModelLayouts/P110 (0.00s)
+    --- PASS: TestAuthenticatedModelLayouts/P110M (0.00s)
+    --- PASS: TestAuthenticatedModelLayouts/P115 (0.00s)
+=== RUN   TestStrictAuthenticationNoFallback
+--- PASS: TestStrictAuthenticationNoFallback (0.00s)
+=== RUN   TestResponseIntegrityAndErrors
+--- PASS: TestResponseIntegrityAndErrors (0.01s)
+=== RUN   TestScopeAndNoAuthGuess
+--- PASS: TestScopeAndNoAuthGuess (0.00s)
+=== RUN   TestKnownSessionVectorAndPadding
+--- PASS: TestKnownSessionVectorAndPadding (0.00s)
+=== RUN   TestSDKBindingLifecycle
+2026/12/28 05:06:44 WARN upstream poll or mapping unavailable
+--- PASS: TestSDKBindingLifecycle (0.00s)
+=== RUN   TestActualSDKHTTPAndMockManagement
+--- PASS: TestActualSDKHTTPAndMockManagement (0.00s)
+=== RUN   TestCredentialCacheIsolationAndRateLimit
+--- PASS: TestCredentialCacheIsolationAndRateLimit (0.00s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-tapo-local	0.092s
+Go race/vet/build PASS
+Linux AMD64/ARM64 binary cross build PASS, not images

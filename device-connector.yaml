@@ -1,0 +1,26 @@
+apiVersion: device-connector/v1alpha1
+kind: DeviceConnectorManifest
+metadata:
+  name: tapo-local
+  displayName: "TP-Link Tapo 本地 KLAPv2 只读"
+  connectorKey: tapo-local
+  version: "1.0.0"
+spec:
+  image: registry.example.com/thingspanel/tapo-local:1.0.0
+  httpPort: 9001
+  healthCheckPath: /health
+  mqttTopicPrefix: "plugin/tapo-local/"
+  deviceTypeSupport: direct
+  httpCallbacksEnabled: true
+  additionalInfo:
+    integration_kind: service_access
+  envVars:
+    LOG_LEVEL: "info"
+    SERVICE_SYNC_INTERVAL: "60s"
+    # Operator must replace with actual approved device/API target CIDRs.
+    TAPO_ALLOWED_CIDRS: "192.0.2.10/32"
+  resources:
+    cpuRequest: "100m"
+    memoryRequest: "64Mi"
+    cpuLimit: "500m"
+    memoryLimit: "256Mi"

@@ -1,0 +1,39 @@
+{
+  "id": "tapo-local",
+  "version": "1.0.0",
+  "kind": "service",
+  "description": "TP-Link Tapo authenticated KLAPv2 read-only",
+  "image_id": "__IMAGE_ID__",
+  "image_platform": "linux/amd64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=tapo-local",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TAPO_ALLOWED_CIDRS=172.31.219.240/32,172.31.219.241/32,172.31.219.242/32",
+    "CONNECTOR_INSTANCE_ID=tapo-local-lab-1",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "tapo-local",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "tapo-local",
+      "service_type": 2,
+      "description": "TP-Link Tapo authenticated KLAPv2 read-only",
+      "config": {
+        "sub_topic_prefix": "plugin/tapo-local/",
+        "http_address": "{alias}:{http_port}"
+      }
+    },
+    "network_alias": "tapo-local"
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  }
+}
