@@ -47,4 +47,4 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
 ```
 示例凭据仅合成测试使用，不是设备默认值。
 
-候选安装文件仅说明官方签名 catalog/本地 image ID 结构；需实际受管 runtime identity、broker ACL、授权网络；此处镜像地址与 ID 均占位，不可发布。平台验收要求官方 1.4.10 原版 Agent 真实 install enabled、租户真实发现/绑定/实时/历史/在线/解绑；真实固件试验另行。详见 [验收记录](docs/acceptance.md)、[查重与来源](docs/source-dedup.md)。继承 P001 Apache-2.0 范围、SDK v1.1.0 真实权利人 grant 与第三方 notices 保留；P055 新增代码授权许可待权利方指定，免费策略不等于开源许可。
+候选安装文件仅说明官方签名 catalog/本地 image ID 结构；需实际受管 runtime identity、broker ACL、授权网络；此处镜像地址与 ID 均占位，不可发布。平台验收要求官方 1.4.10 原版 Agent 真实 install enabled、租户真实发现/绑定/实时/历史/在线/解绑；真实固件试验另行。详见 [验收记录](docs/acceptance.md)、[查重与来源](docs/source-dedup.md)。继承 P001 Apache-2.0 范围、SDK v1.1.0 真实权利人 grant 与第三方 notices 保留；P055 当前只读免费基础的 ThingsPanel 自有新增代码已明确采用 Apache-2.0；第三方许可保留，市场发布与真机测试另行。
