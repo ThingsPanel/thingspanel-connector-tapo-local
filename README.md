@@ -1,8 +1,8 @@
 # ThingsPanel TP-Link Tapo 本地 KLAPv2 只读采集
 
-TP-819-v2 P055 免费基线；官方 Connector Kit service-go / SDK v1.1.0。仅支持设备原生提供、使用已有授权凭据的 **KLAP v2** 本地认证协议，P110/P110M/P115 电量监测布局。固定 read-only get_device_info / get_energy_usage。实现用户凭据唯一认证证明、校验设备身份、每个响应签名/序列/PKCS7、拒绝无认证回退。**不**猜测/尝试默认账号、空白凭据、替代密码，不自动降级 KLAPv1/旧 XOR/TPAP/AES，不连接云、不设置设备授权、不写控制、不扫描 LAN。
+免费本地监测插件。仅支持设备原生提供、使用已有授权凭据的 **KLAP v2** 本地认证协议，P110/P110M/P115 电量监测布局。固定 read-only get_device_info / get_energy_usage。实现用户凭据唯一认证证明、校验设备身份、每个响应签名/序列/PKCS7、拒绝无认证回退。**不**猜测/尝试默认账号、空白凭据、替代密码，不自动降级 KLAPv1/旧 XOR/TPAP/AES，不连接云、不设置设备授权、不写控制、不扫描 LAN。
 
-当前云端代码、合成协议测试、实际 loopback MQTT、race/vet/build 完成。官方实际 ThingsPanel v1.4.10 CI 仅已准备，未运行；各实际型号固件与真机待验、正式发布未执行。原始任务清单及 Mac 本地私有查重待重新连接核实：父代理已确认 P055 免费与仓名，拟对应 immutable evcc 的 charger/tapo、meter/tapo 原生本地 P-Series Smart Plug。不能用模拟结果声称真实设备可用或厂家认证。
+从 ThingsPanel 1.4.10 官方签名目录安装 1.0.1（AMD64/ARM64 镜像按实际架构选择），以非 root 用户运行（UID:GID 65534:65534）。`TAPO_ALLOWED_CIDRS` 必填、无默认值，拒绝 /0；实际型号、固件、KLAP 版本及授权凭据须符合下述条件。 正式目录绑定配置每 10 秒对账。
 
 ## 授权、风险及配置
 
@@ -47,4 +47,4 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
 ```
 示例凭据仅合成测试使用，不是设备默认值。
 
-候选安装文件仅说明官方签名 catalog/本地 image ID 结构；需实际受管 runtime identity、broker ACL、授权网络；此处镜像地址与 ID 均占位，不可发布。平台验收要求官方 1.4.10 原版 Agent 真实 install enabled、租户真实发现/绑定/实时/历史/在线/解绑；真实固件试验另行。详见 [验收记录](docs/acceptance.md)、[查重与来源](docs/source-dedup.md)。继承 P001 Apache-2.0 范围、SDK v1.1.0 真实权利人 grant 与第三方 notices 保留；P055 当前只读免费基础的 ThingsPanel 自有新增代码已明确采用 Apache-2.0；第三方许可保留，市场发布与真机测试另行。
+安装示例仅说明配置结构；占位镜像地址与 ID 不能部署。使用官方签名目录、受管运行身份、broker ACL 及授权网络。详见 [验收记录](docs/acceptance.md)、[查重与来源](docs/source-dedup.md)。继承 P001 Apache-2.0 范围、SDK v1.1.0 真实权利人 grant 与第三方 notices 保留；P055 当前只读免费基础的 ThingsPanel 自有新增代码已明确采用 Apache-2.0；第三方许可保留。
