@@ -4,9 +4,9 @@ metadata:
   name: tapo-local
   displayName: "TP-Link Tapo 本地 KLAPv2 只读"
   connectorKey: tapo-local
-  version: "1.0.0"
+  version: "1.0.1"
 spec:
-  image: registry.example.com/thingspanel/tapo-local:1.0.0
+  image: registry.example.com/thingspanel/tapo-local:1.0.1
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/tapo-local/"
@@ -18,7 +18,7 @@ spec:
     LOG_LEVEL: "info"
     SERVICE_SYNC_INTERVAL: "60s"
     # Operator must replace with actual approved device/API target CIDRs.
-    TAPO_ALLOWED_CIDRS: "192.0.2.10/32"
+    TAPO_ALLOWED_CIDRS: ""
   resources:
     cpuRequest: "100m"
     memoryRequest: "64Mi"

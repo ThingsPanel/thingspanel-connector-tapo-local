@@ -48,3 +48,7 @@ curl -fsS --get http://127.0.0.1:19001/api/v1/plugin/device/list \
 示例凭据仅合成测试使用，不是设备默认值。
 
 候选安装文件仅说明官方签名 catalog/本地 image ID 结构；需实际受管 runtime identity、broker ACL、授权网络；此处镜像地址与 ID 均占位，不可发布。平台验收要求官方 1.4.10 原版 Agent 真实 install enabled、租户真实发现/绑定/实时/历史/在线/解绑；真实固件试验另行。详见 [验收记录](docs/acceptance.md)、[查重与来源](docs/source-dedup.md)。继承 P001 Apache-2.0 范围、SDK v1.1.0 真实权利人 grant 与第三方 notices 保留；P055 当前只读免费基础的 ThingsPanel 自有新增代码已明确采用 Apache-2.0；第三方许可保留，市场发布与真机测试另行。
+
+## 1.0.1 原版目录兼容性测试候选（非正式发布）
+
+仅测试独立分支，不改变已审批 1.0.0 镜像或正式目录。按原版打包器要求使用 UID/GID 65534:65534，运营方必须显式填写 TAPO_ALLOWED_CIDRS 精确批准的设备目标 CIDR，无默认值、拒绝 /0，未配置时不启动托管插件。隔离实验台经官方 API 显式提供 fixture CIDR，非生产默认配置。Go 业务源代码不变。正式目录白名单扩展、签名与平台发布须另行验证。
